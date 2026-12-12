@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <u>project1</u>
+    <h1>RICR Event Capturing Demo</h1>
+
+    <div id="grandparent">
+        
+
+        <div id="parent">
+            <button id="child">Click Me</button>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h1>RICR Event Propagation Comparison</h1>
+
+    <h2>Capturing Demo</h2>
+
+    <div id="captureGrandparent">
+        
+
+        <div id="captureParent">
+           
+
+            <button id="captureChild">Capture Click</button>
+        </div>
+    </div>
+
+    <h2>Bubbling Demo</h2>
+
+    <div id="bubbleGrandparent">
+
+        <div id="bubbleParent">
+         <button id="bubbleChild">Bubble Click</button>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
