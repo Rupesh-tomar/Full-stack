@@ -1,41 +1,39 @@
-console.log("SumofArray");
+const API_KEY = "1cefe43006e662107c8d0454bde6852c";
 
-let arr = [10,20,30,40];
-function calculateTotal(){
+async function GetWeather() {
+  const city = document.getElementById("city").value.trim();
 
-    let sum=0;
+  const Location = await getGeoLocation(city);
 
-    for(let i =0; i<arr.length; i++)
-    {
-        sum += arr[i]
-    }
+  console.log(Location);
 
-    return sum;
+  const API_URL = `https://api.openweathermap.org/data/2.5/weather?lat=${Location.lat}&lon=${Location.lon}&appid=${API_KEY}`;
+
+  try {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+
+    document.getElementById("temp").innerText = `${data.main.temp - 273.14}℃`;
+    document.getElementById("weatherIcon").src =
+      `https://openweathermap.org/payload/api/media/file/${data.weather[0].icon}.png`;
+  } catch (error) {
+    console.log(error.message);
+  }
 }
 
-let arraysum = calculateTotal();
+async function getGeoLocation(city) {
+  const API_URL = `http://api.openweathermap.org/geo/1.0/direct?q=${city}&limit=1&appid=${API_KEY}`;
 
-console.log(arraysum);
+  try {
+    const res = await fetch(API_URL);
 
-console.log("Even number SUM");
+    const data = await res.json();
 
-let arr2 = [10,21,30,40];
-function calculateEvenSum()
-{
-     
-    let Evensum=0;
-     
-    for(let i =0; i<arr2.length; i++)
-    {
-        if(arr2[i]%2==0)
-        {
-             Evensum += arr2[i]
-        }
-        
-    }
-    return Evensum;
+    const lat = data[0].lat;
+    const lon = data[0].lon;
 
+    return { lat, lon };
+  } catch (e) {
+    console.log(e.message);
+  }
 }
-
-let EvenNoSum=calculateEvenSum();
-console.log(EvenNoSum+" ");

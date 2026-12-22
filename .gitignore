@@ -1,0 +1,14 @@
+# Global .gitignore for the entire repository
+# Ignore all node_modules folders recursively
+node_modules/
+**/node_modules/
+
+# Other common ignores (optional, safe for React and JS projects)
+.DS_Store
+.env
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# End of file
