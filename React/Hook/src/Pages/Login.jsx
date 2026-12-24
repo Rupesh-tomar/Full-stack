@@ -1,14 +1,15 @@
 import { useState } from "react"
 
 const Login = () => {
+
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const LoginDataPacket = {
-      userName,
-      password,
+      userName : userName,
+      password : password
     };
     console.log("Login successfully", LoginDataPacket);
   };
